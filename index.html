@@ -67,7 +67,7 @@ input[type=range]::-moz-range-thumb{width:13px;height:13px;border-radius:50%;bac
 .tab{display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 2px;border-radius:10px;font-size:10.5px;font-weight:600;color:#6a645b}
 .tab:hover{background:rgba(40,36,30,.06);color:var(--ink)}
 .tab.on{background:var(--acc-soft);color:var(--acc)}
-.panel-body{flex:1;min-width:0;overflow:auto;padding:12px 12px 20px;scrollbar-width:thin}
+.panel-body{flex:none;width:280px;overflow:auto;padding:12px 12px 20px;scrollbar-width:thin}
 .search{width:100%;padding:8px 11px;border-radius:10px;border:1px solid var(--line);background:#fff;font:inherit;outline:none}
 .search:focus{border-color:var(--acc);box-shadow:0 0 0 3px var(--acc-soft)}
 .chips{display:flex;flex-wrap:wrap;gap:5px;margin:9px 0}
@@ -94,8 +94,16 @@ body.placing,body.placing *{cursor:grabbing!important;user-select:none!important
 .scope>span:first-child{font-weight:700}
 .link{color:var(--acc);text-decoration:underline;padding:0;font-size:12px}
 .curr{display:flex;gap:10px;align-items:center;padding:8px;background:#fff;border:1px solid var(--line);border-radius:12px;margin:6px 0 10px}
-.curr .sw{width:44px;height:44px;border-radius:9px}
-.curr b{display:block}.curr small{color:var(--mute)}
+.curr .sw{width:38px;height:38px;border-radius:9px;flex:none}
+.curr>div{min-width:0}.curr b,.curr small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.curr small{color:var(--mute)}
+/* закріплена смужка «Ремонту»: поточне оздоблення + переходи між розділами */
+.fbar{position:sticky;top:-12px;z-index:3;margin:6px -12px 4px;padding:6px 12px;background:#f8f6f2;box-shadow:0 1px 0 var(--line)}
+.fbar .curr{margin:0 0 6px;padding:6px 8px}
+.jumps{position:relative;display:flex;gap:4px;margin:0 -12px;padding:0 12px;overflow-x:auto;scrollbar-width:none}
+.jumps::-webkit-scrollbar{display:none}
+.jmp{flex:none;padding:3px 8px;border-radius:99px;font-size:11.5px;font-weight:600;color:#6a645b;background:rgba(40,36,30,.06)}
+.jmp:hover{background:rgba(40,36,30,.12)}
+.jmp.on{background:var(--acc-soft);color:var(--acc)}
 .sw{display:block;width:100%;aspect-ratio:1;border-radius:8px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12);background-size:cover}
 .swatches{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
 .swatches.paints{grid-template-columns:repeat(8,minmax(0,1fr));gap:5px}
@@ -291,13 +299,13 @@ textarea:focus,.inp:focus{border-color:var(--acc);box-shadow:0 0 0 3px var(--acc
 .hrow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 2px;border-top:1px solid var(--line)}
 .hrow b{display:block}.hrow small{color:var(--mute);font-size:11.5px}.hrow .btn{padding:5px 11px}
 @media (max-width:900px){.banner span:not(.ava):not(.stars){display:none}}
-@media (max-width:900px){.hint{display:none}.left{width:300px}}
+@media (max-width:900px){.hint{display:none}.left{width:300px}.panel-body{width:212px}}
 </style>
 </head>
 <body>
 <div id="view"></div>
 <div id="ui"></div>
 <div id="splash"><h1>Квартира · 38.20 м²</h1><div class="bar"><i></i></div><p>Будуємо 3D-модель, матеріали та меблі…</p></div>
-<script src="dist/app.js?v=533211aaba"></script>
+<script src="dist/app.js?v=5ca25758cf"></script>
 </body>
 </html>
